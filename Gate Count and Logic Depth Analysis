@@ -1,0 +1,51 @@
+4-BIT MAGNITUDE COMPARATOR
+Gate Count and Logic Depth Analysis
+1. Introduction
+A 4-bit magnitude comparator is a combinational logic circuit used to compare two 4-bit binary numbers.
+The circuit uses basic logic gates such as AND, OR, NOT and XNOR to generate the comparison outputs.
+2. Boolean Expressions
+Let:
+X3 = A3 XNOR B3
+X2 = A2 XNOR B2
+X1 = A1 XNOR B1
+X0 = A0 XNOR B0
+The outputs are:
+EQ = X3 · X2 · X1 · X0
+GT = (A3 · B3') + (X3 · A2 · B2') + (X3 · X2 · A1 · B1') + (X3 · X2 · X1 · A0 · B0')
+LT = (A3' · B3) + (X3 · A2' · B2) + (X3 · X2 · A1' · B1) + (X3 · X2 · X1 · A0' · B0)
+3. Gate Count
+For a two-input-gate implementation with shared equality terms:
+Gate Type
+Quantity
+XNOR
+4
+NOT
+8
+AND
+16
+OR
+2
+Total
+30
+
+Note: This is an illustrative count under a specific decomposition convention. Multi-input gates are counted as cascaded two-input gates, and shared terms are reused. The actual count must be verified against the synthesized netlist.
+4. Logic Depth
+Logic depth refers to the maximum number of gate stages a signal passes through from an input to an output.
+For a two-input-gate implementation:
+XNOR generation: 1 level.
+Inversion: 1 level where required.
+Product-term generation: multiple AND levels.
+Final output combination: OR levels.
+The exact critical-path depth depends on the gate decomposition and whether intermediate terms are shared.
+5. Circuit Complexity
+The comparator is a combinational circuit because its outputs depend only on the present input values.
+Its implementation complexity depends on:
+Number of logic gates.
+Number of logic levels.
+Fan-in and fan-out.
+Sharing of intermediate expressions.
+Optimization performed during synthesis.
+6. Conclusion
+The 4-bit magnitude comparator demonstrates the implementation of combinational logic using Boolean expressions and logic gates. Gate count and logic depth provide useful measures for evaluating circuit complexity and performance.
+The final gate count and depth should be obtained from the synthesized circuit rather than assumed from the Boolean equations.
+
