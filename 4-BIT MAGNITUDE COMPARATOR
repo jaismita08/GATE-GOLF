@@ -1,0 +1,54 @@
+4-BIT MAGNITUDE COMPARATOR
+Boolean Expression and Derivation
+1. Objective
+To design a 4-bit magnitude comparator that compares two 4-bit binary numbers A and B and determines whether A is greater than, less than, or equal to B.
+2. Inputs and Outputs
+The two 4-bit inputs are:
+A = A3 A2 A1 A0
+B = B3 B2 B1 B0
+The circuit produces three outputs:
+GT: A is greater than B.
+LT: A is less than B.
+EQ: A is equal to B.
+3. Equality Condition
+Two binary numbers are equal when all their corresponding bits are equal.
+Using XNOR gates:
+X3 = A3 XNOR B3
+X2 = A2 XNOR B2
+X1 = A1 XNOR B1
+X0 = A0 XNOR B0
+Therefore,
+EQ = X3 · X2 · X1 · X0
+4. Greater Than Condition
+A is greater than B when the first differing bit, starting from the most significant bit, has A = 1 and B = 0.
+Therefore,
+GT = (A3 · B3') + (X3 · A2 · B2') + (X3 · X2 · A1 · B1') + (X3 · X2 · X1 · A0 · B0')
+5. Less Than Condition
+Similarly, A is less than B when the first differing bit has A = 0 and B = 1.
+Therefore,
+LT = (A3' · B3) + (X3 · A2' · B2) + (X3 · X2 · A1' · B1) + (X3 · X2 · X1 · A0' · B0)
+6. Working Principle
+The comparator starts checking from the most significant bit (MSB).
+If A3 and B3 differ, the result is determined by these bits.
+If A3 and B3 are equal, the next bit pair is compared.
+This process continues until a difference is found or all four bits are equal.
+7. Truth Table
+Condition
+GT
+LT
+EQ
+A > B
+1
+0
+0
+A < B
+0
+1
+0
+A = B
+0
+0
+1
+
+8. Conclusion
+A 4-bit magnitude comparator successfully compares two 4-bit binary numbers and generates three mutually exclusive outputs indicating greater than, less than, or equal to conditions.
